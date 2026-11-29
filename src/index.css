@@ -4,10 +4,8 @@ body {
     'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  background: #dbdbdb;
+  background-color: #0b0f17;
+  overflow-x: hidden;
 }
 
 code {
@@ -15,16 +13,23 @@ code {
 }
 
 .keyboard-section {
-  margin-top: 10rem;
-  margin-left: 5rem;
+  padding-top: clamp(16px, 4vh, 48px);
+  padding-bottom: clamp(16px, 4vh, 48px);
+  padding-inline: clamp(12px, 3vw, 48px);
+  margin-top: 0;
+  margin-left: 0;
 }
 
 table tr td {
   font-weight: 600;
-  color: #5e5e5e !important;
+  color: var(--panel-text, #eef3fb) !important;
   background: transparent !important;
-  padding-bottom: 0 !important;
-  padding-top: 1px !important;
+  padding-bottom: 4px !important;
+  padding-top: 2px !important;
+}
+
+table tr td:first-child {
+  color: var(--panel-muted, #95a4bd) !important;
 }
 
 table td {

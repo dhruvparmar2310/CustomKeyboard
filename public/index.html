@@ -2,42 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta
+      id="theme-color-meta"
+      name="theme-color"
+      content="#0b0f17"
+    />
+
+    <!-- Primary SEO -->
+    <title>MacBook Air M2 Keyboard Simulator | Interactive Typing & Backlight Playground</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Experience the MacBook Air M2 keyboard feel interactively in your browser. Test physical and virtual keystrokes, US ANSI and UK ISO layouts, scissor-switch audio, live WPM typing tests, and Midnight, Starlight, Space Grey, and Silver finishes."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta
+      name="keywords"
+      content="MacBook Air M2 keyboard, interactive keyboard simulator, typing test, WPM counter, US ANSI, UK ISO, scissor switch sound, Midnight, Starlight, Space Grey, Silver"
+    />
+    <meta name="author" content="Dhruv Parmar" />
+    <meta name="robots" content="index, follow" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <!-- Apple Logo Favicon & Touch Icons -->
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/apple-logo.svg" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-logo.svg" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/apple-logo.svg" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="MacBook Air M2 Keyboard Simulator"
+    />
+    <meta
+      property="og:description"
+      content="Experience the MacBook Air M2 keyboard feel with real-time key press feedback, backlight controls, layout switching, and live WPM practice."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/apple-logo.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="MacBook Air M2 Keyboard Simulator"
+    />
+    <meta
+      name="twitter:description"
+      content="Experience the MacBook Air M2 keyboard feel interactively in your browser."
+    />
+    <meta name="twitter:image" content="%PUBLIC_URL%/apple-logo.svg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MacBook Air M2 Keyboard Simulator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Interactive MacBook Air M2 keyboard playground with real keyboard event binding, US ANSI and UK ISO layouts, backlight controls, and WPM typing practice.",
+        "author": {
+          "@type": "Person",
+          "name": "Dhruv Parmar"
+        }
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to run the MacBook Air M2 Keyboard Simulator.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

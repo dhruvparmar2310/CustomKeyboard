@@ -1,113 +1,441 @@
-textarea {
-  display: block;
-  width: 100%;
-  height: 150px;
-  border: 1px solid #a9a9a9;
-  border-radius: 10px;
-}
-
 .keyboard {
-  margin-top: 20px;
+  --gap: clamp(4px, 0.48vw, 7px);
+  --key-h: clamp(36px, 3.9vw, 48px);
+  --fn-key-h: clamp(24px, 2.5vw, 31px);
+  --arrow-gap: 3px;
+  --arrow-key-h: calc((var(--key-h) - var(--arrow-gap)) / 2);
+  --radius: clamp(5px, 0.45vw, 7px);
+  --font-char: clamp(12px, 1.3vw, 18px);
+  --font-label: clamp(8.5px, 0.85vw, 11px);
 
+  margin-top: 10px;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  .keyboard-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    width: 100%;
+    min-width: 580px;
+    padding: clamp(10px, 1.2vw, 15px);
+    box-sizing: border-box;
+    background: var(--case-bg, #161d29);
+    border: 1px solid var(--case-border, rgba(255, 255, 255, 0.12));
+    border-radius: 14px;
+    box-shadow:
+      var(--case-shadow, 0 14px 32px rgba(0, 0, 0, 0.45)),
+      inset 0 0 calc(16px * var(--backlight-strength, 0))
+        rgba(255, 255, 255, calc(0.14 * var(--backlight-strength, 0)));
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .zero,
   .one,
   .two,
   .three,
   .four,
   .five {
     display: flex;
+    align-items: stretch;
+    gap: var(--gap);
+    width: 100%;
     position: relative;
 
-    span {
-      display: block;
-      width: 10px;
-      height: 10px;
-      position: absolute;
-      left: -15px;
-      bottom: 30px;
-      border-radius: 99px;
-      background: #c51310;
-      border: 2px solid #f1f1f1;
-
-      &.text-upper {
-        display: block;
-        width: 10px;
-        height: 10px;
-        position: absolute;
-        left: -15px;
-        bottom: 30px;
-        border-radius: 99px;
-        background: #1fc510;
-      }
-    }
-
     .default-btn {
-      padding: 10px 20px;
-      width: 60px;
-      height: 60px;
-      margin: 6px;
-      font-size: 25px;
-      border-radius: 5px;
-      box-shadow: -5px -5px 10px #f1f1f1, 5px 5px 10px #000;
-      border: none;
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      height: var(--key-h);
+      padding: 0 4px;
+      margin: 0;
+      font-size: var(--font-char);
+      font-weight: 500;
+      line-height: 1;
+      border-radius: var(--radius);
+      background: var(--key-bg, #1c2026);
+      color: var(--key-off-color, #5b606a);
+      border: 1px solid var(--key-border, rgba(255, 255, 255, 0.08));
+      box-shadow:
+        0 2px 0 var(--key-lip, #0b0d10),
+        0 3px 6px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 var(--key-top-highlight, rgba(255, 255, 255, 0.07));
       text-transform: lowercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.06s ease, box-shadow 0.12s ease, background-color 0.18s ease, color 0.18s ease;
 
-      &.delete-btn {
-        width: 100px;
-        font-size: 15px;
+      &.text-uppercase {
+        text-transform: uppercase;
       }
 
-      &.tab-btn {
-        font-size: 15px;
-        width: 100px;
-      }
+      /* Function Row Keys (MacBook Air M2 slim function keys) */
+      &.fn-row-btn {
+        height: var(--fn-key-h);
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3px 2px;
+        font-size: clamp(7px, 0.7vw, 9px);
 
-      &.caps-btn,
-      &.return-btn {
-        font-size: 15px;
-        width: 120px;
-      }
+        .fn-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: clamp(8.5px, 0.85vw, 11px);
+          line-height: 1;
 
-      &.shift-btn {
-        width: 155px;
-        font-size: 15px;
-      }
+          svg {
+            width: 1em;
+            height: 1em;
+            stroke-width: 2;
+          }
+        }
 
-      &.return-btn {
-        width: 115px;
-      }
+        .mc-glyph {
+          display: inline-flex;
+          flex-direction: column;
+          justify-content: space-between;
+          width: clamp(8.5px, 0.85vw, 11px);
+          height: clamp(8px, 0.8vw, 10px);
+          padding: 1px 0;
 
-      &.space-btn {
-        width: 400px;
-        font-size: 15px;
-      }
+          span {
+            display: block;
+            width: 100%;
+            height: 1.3px;
+            border-radius: 1px;
+            background: currentColor;
+          }
+        }
 
-      &.ctrl-btn,
-      &.alt-btn {
-        width: 80px;
-        font-size: 15px;
-      }
-
-      &.alt-btn {
-        width: 60px;
-      }
-
-      &.cmd-btn {
-        font-size: 13px;
-        width: 100px;
-        background: rgb(54, 54, 54);
-        color: #f1f1f1;
-      }
-
-      &.active {
-        box-shadow: -5px -5px 10px #f1f1f1, 5px 5px 10px #1fc510;
-
-        &:hover {
-          box-shadow: -3px -3px 8px #f1f1f1, 3px 3px 8px #1fc510;
+        .fn-code {
+          font-size: clamp(6.5px, 0.62vw, 8px);
+          opacity: 0.78;
+          line-height: 1;
         }
       }
 
+      &.esc-btn {
+        flex: 1.45 1 0;
+        font-size: var(--font-label);
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+      }
+
+      &.touch-id-btn {
+        flex: 1.15 1 0;
+        align-items: center;
+        justify-content: center;
+
+        .touch-id-ring {
+          width: clamp(14px, 1.5vw, 19px);
+          height: clamp(14px, 1.5vw, 19px);
+          border-radius: 50%;
+          border: 1.5px solid #5b606a;
+          background: radial-gradient(circle, rgba(0, 0, 0, 0.65) 45%, rgba(255, 255, 255, 0.08) 100%);
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        &.power-engaged .touch-id-ring {
+          border-color: rgba(255, 255, 255, 0.85);
+          box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+      }
+
+      /* Dual-legend keys (Number & punctuation keys) */
+      &.dual-btn {
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 4px 0;
+        font-size: clamp(10px, 1vw, 13px);
+
+        .legend-top,
+        .legend-bottom {
+          line-height: 1;
+          transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .legend-top {
+          font-size: clamp(8.5px, 0.85vw, 11px);
+          opacity: 0.65;
+        }
+
+        .legend-bottom {
+          font-size: clamp(10.5px, 1.05vw, 13.5px);
+          opacity: 0.85;
+        }
+
+        .legend-active {
+          opacity: 1;
+          font-weight: 600;
+        }
+      }
+
+      &.delete-btn {
+        flex: 1.65 1 0;
+        font-size: var(--font-label);
+      }
+
+      &.tab-btn {
+        flex: 1.55 1 0;
+        font-size: var(--font-label);
+      }
+
+      &.caps-btn {
+        flex: 1.85 1 0;
+        font-size: var(--font-label);
+        justify-content: flex-start;
+        align-items: flex-end;
+        padding: 0 0 6px 8px;
+
+        .caps-led {
+          position: absolute;
+          top: 6px;
+          left: 8px;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #5b606a;
+          transition: background-color 0.15s ease, box-shadow 0.15s ease;
+
+          &.text-upper {
+            background: #ffffff;
+            box-shadow: 0 0 7px rgba(255, 255, 255, 0.95);
+          }
+        }
+
+        .caps-label {
+          line-height: 1;
+        }
+      }
+
+      &.return-btn {
+        flex: 1.85 1 0;
+        font-size: var(--font-label);
+
+        &.iso-return-top {
+          flex: 1.25 1 0;
+          border-bottom-right-radius: 2px;
+        }
+
+        &.iso-return-bottom {
+          flex: 1.05 1 0;
+          border-top-right-radius: 2px;
+        }
+      }
+
+      &.shift-btn {
+        flex: 2.35 1 0;
+        font-size: var(--font-label);
+
+        &.iso-shift-left {
+          flex: 1.35 1 0;
+        }
+      }
+
+      &.ctrl-btn,
+      &.alt-btn,
+      &.fn-btn {
+        flex: 1.15 1 0;
+        font-size: var(--font-label);
+      }
+
+      &.cmd-btn {
+        flex: 1.55 1 0;
+        font-size: var(--font-label);
+        background: var(--cmd-bg, #14171c);
+        box-shadow:
+          0 2px 0 var(--cmd-lip, #060709),
+          0 3px 6px rgba(0, 0, 0, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+        &:hover {
+          background: var(--cmd-hover, #1c2027);
+        }
+
+        &:active,
+        &.is-pressed {
+          background: var(--cmd-hover, #1c2027);
+          transform: translateY(2px);
+          box-shadow:
+            0 1px 0 var(--cmd-lip, #060709),
+            inset 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      &.space-btn {
+        flex: 4.5 1 0;
+        font-size: var(--font-label);
+      }
+
+      &.has-heat {
+        background-image: linear-gradient(
+          to top,
+          rgba(79, 140, 255, var(--heat-opacity, 0.25)),
+          rgba(255, 255, 255, calc(var(--heat-opacity, 0.25) * 0.45))
+        );
+      }
+
+      &.next-target {
+        border-color: rgba(255, 255, 255, 0.85);
+        box-shadow:
+          0 2px 0 var(--key-lip, #0b0d10),
+          0 0 10px rgba(79, 140, 255, 0.75);
+      }
+
+      &.active {
+        color: rgba(
+          255,
+          255,
+          255,
+          calc(0.32 + var(--backlight-strength, 0) * 0.68)
+        );
+        border-color: rgba(255, 255, 255, calc(0.1 + var(--backlight-strength, 0) * 0.55));
+        text-shadow: 0 0 calc(9px * var(--backlight-strength, 0))
+          rgba(255, 255, 255, calc(0.95 * var(--backlight-strength, 0)));
+        box-shadow:
+          0 2px 0 var(--key-lip, #0b0d10),
+          0 0 calc(10px * var(--backlight-strength, 0))
+            rgba(255, 255, 255, calc(0.65 * var(--backlight-strength, 0))),
+          inset 0 0 calc(8px * var(--backlight-strength, 0))
+            rgba(255, 255, 255, calc(0.28 * var(--backlight-strength, 0)));
+      }
+
       &:hover {
-        box-shadow: -3px -3px 8px #f1f1f1, 3px 3px 8px #000;
+        background: var(--key-hover, #242931);
+      }
+
+      &:active,
+      &.is-pressed,
+      &.caps-engaged {
+        background: var(--key-hover, #242931);
+        transform: translateY(2px);
+        box-shadow:
+          0 1px 0 var(--key-lip, #0b0d10),
+          inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+
+      &.active.is-pressed {
+        color: #ffffff;
+        box-shadow:
+          0 1px 0 var(--key-lip, #0b0d10),
+          0 0 calc(12px * var(--backlight-strength, 0))
+            rgba(255, 255, 255, calc(0.85 * var(--backlight-strength, 0))),
+          inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .arrow-cluster {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: var(--arrow-key-h) var(--arrow-key-h);
+      gap: var(--arrow-gap);
+      flex: 2.55 1 0;
+      min-width: 0;
+      height: var(--key-h);
+      align-self: stretch;
+
+      .arrow-btn {
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+        font-size: clamp(9px, 0.8vw, 11px);
+      }
+
+      .arrow-left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .arrow-right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      .arrow-mid {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        display: flex;
+        flex-direction: column;
+        gap: var(--arrow-gap);
+        height: 100%;
+        min-height: 0;
+
+        .arrow-btn {
+          flex: 1 1 0;
+          height: var(--arrow-key-h);
+          font-size: clamp(8px, 0.72vw, 10px);
+        }
+      }
+    }
+  }
+}
+
+.keyboard.legend-uppercase {
+  .one,
+  .two,
+  .three,
+  .four,
+  .five {
+    .default-btn {
+      text-transform: uppercase;
+    }
+  }
+}
+
+.keyboard.legend-minimal {
+  .one,
+  .two,
+  .three,
+  .four,
+  .five {
+    .default-btn.caps-btn {
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .keyboard {
+    --key-h: clamp(32px, 7vw, 40px);
+    --fn-key-h: clamp(22px, 4.6vw, 28px);
+    --gap: clamp(3px, 0.75vw, 5px);
+    --font-char: clamp(11px, 2.6vw, 14px);
+    --font-label: clamp(7.5px, 1.75vw, 9.5px);
+
+    .keyboard-inner {
+      min-width: 400px;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    .zero,
+    .one,
+    .two,
+    .three,
+    .four,
+    .five {
+      .default-btn.caps-btn {
+        padding: 0 0 4px 6px;
+
+        .caps-led {
+          top: 4px;
+          left: 6px;
+          width: 5px;
+          height: 5px;
+        }
       }
     }
   }
